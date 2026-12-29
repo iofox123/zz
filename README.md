@@ -6,7 +6,7 @@
 
 - CMake 3.16 或更高版本
 - 支持 C++ 的编译器
-- Qt 6 Widgets 开发库
+- Qt 6 Widgets 和 Qt Test 开发库
 - GDB 和 VS Code 的 C/C++ 扩展（仅在 VS Code 中使用 F5 调试时需要）
 
 ## 构建
@@ -17,6 +17,18 @@
 cmake -S . -B build
 cmake --build build
 ```
+
+## 单元测试
+
+构建并运行单元测试：
+
+```bash
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+测试使用 Qt Test，覆盖窗口属性配置和窗口居中位置计算。
 
 ## 运行
 

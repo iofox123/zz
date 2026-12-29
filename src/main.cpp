@@ -2,20 +2,19 @@
 #include <QLabel>
 #include <QScreen>
 
+#include "hello_window.h"
+
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
 
-    QLabel window("Hello, world!");
-    window.setAlignment(Qt::AlignCenter);
-    window.resize(300, 200);
-    window.setWindowTitle("Hello");
-    
+    QLabel window;
+    configureHelloWindow(window);
 
     QScreen *screen = QApplication::primaryScreen();
     if (screen) {
         const QRect screenGeometry = screen->availableGeometry();
-        window.move(screenGeometry.center() - window.rect().center());
+        window.move(centeredWindowPosition(screenGeometry, window.size()));
     }
 
     window.show();
